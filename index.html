@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="ro" class="light text-size-normal">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcard-uri Interactive: Medicamente 2026 &amp; Inventar Ambulanță (v7)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+                    },
+                    colors: {
+                        tealmed: {
+                            DEFAULT: '#0F766E',
+                            dark: '#115E59',
+                            soft: '#F0FDFA',
+                        },
+                        bluemed: {
+                            DEFAULT: '#2563EB',
+                            dark: '#1D4ED8',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --base-font: 16px;
+        }
+        html.text-size-normal { --base-font: 16px; }
+        html.text-size-large  { --base-font: 18px; }
+        html.text-size-xlarge { --base-font: 20px; }
+
+        html {
+            font-size: var(--base-font);
+            line-height: 1.6;
+        }
+
+        /* Accessible focus ring for all interactive controls */
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible,
+        label:focus-visible,
+        [role="button"]:focus-visible {
+            outline: 3px solid #2563EB;
+            outline-offset: 2px;
+        }
+        html.dark button:focus-visible,
+        html.dark input:focus-visible,
+        html.dark select:focus-visible,
+        html.dark textarea:focus-visible,
+        html.dark label:focus-visible,
+        html.dark [role="button"]:focus-visible {
+            outline-color: #60A5FA;
+        }
+
+        /* High contrast mode */
+        html.high-contrast body {
+            background-color: #FFFFFF !important;
+            color: #000000 !important;
+        }
+        html.high-contrast.dark body {
+            background-color: #000000 !important;
+            color: #FFFFFF !important;
+        }
+        html.high-contrast .surface-card {
+            border-width: 2px !important;
+            border-color: #0F172A !important;
+        }
+        html.high-contrast.dark .surface-card {
+            border-color: #F8FAFC !important;
+        }
+
+        /* 3D flip card transition */
+        .perspective-1200 {
+            perspective: 1200px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+
+        /* Reduced motion respect */
+        html.reduce-motion .transform-style-3d,
+        html.reduce-motion * {
+            transition-duration: 0.01ms !important;
+            animation-duration: 0.01ms !important;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .transform-style-3d, * {
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+            }
+        }
+
+        .kbd-badge {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+
+        /* Minimum 44x44 touch target helper */
+        .touch-target {
+            min-height: 44px;
+            min-width: 44px;
+        }
+    </style>
+</head>
+<body class="bg-[#F8FAFC] text-[#0F172A] dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col overflow-x-hidden antialiased">
+
+    <!-- Skip Link for Screen Readers -->
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-xl focus:bg-bluemed focus:text-white focus:font-semibold">
+        Sari la conținutul principal
+    </a>
+
+    <!-- Top Header (calm, spacious, embed-friendly, discrete autosave indicator) -->
+    <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-[1040px] mx-auto px-5 sm:px-7 py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+            <div class="flex items-start sm:items-center gap-3.5 min-w-0">
+                <div class="w-11 h-11 rounded-2xl bg-tealmed text-white flex items-center justify-center shrink-0" aria-hidden="true">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <h1 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+                            Medicamente 2026 &amp; Inventar Ambulanță
+                        </h1>
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-tealmed-soft text-tealmed dark:bg-teal-950/70 dark:text-teal-300 border border-teal-200 dark:border-teal-800">
+                            v7
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                            <span id="storageDot" class="w-2 h-2 rounded-full bg-tealmed dark:bg-teal-400" aria-hidden="true"></span>
+                            <span id="saveStatusBadge">Salvat automat • --:--</span>
+                        </span>
+                    </div>
+                    <p class="text-sm text-slate-600 dark:text-slate-400">
+                        14 zile active • 26 dec 2026 – 10 ian 2027 • pauză 31 dec &amp; 1 ian • <span id="layersBadge" class="font-medium text-slate-700 dark:text-slate-300">straturi: verificare...</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs & Theme -->
+            <nav aria-label="Navigare principală" class="flex flex-wrap items-center gap-2">
+                <button id="navCards" onclick="setViewMode('cards')" aria-pressed="true"
+                    class="nav-btn touch-target px-4 py-2.5 rounded-xl text-sm font-semibold bg-tealmed text-white transition">
+                    Flashcard-uri
+                </button>
+                <button id="navList" onclick="setViewMode('list')" aria-pressed="false"
+                    class="nav-btn touch-target px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 transition">
+                    Listă / Tabel
+                </button>
+                <button id="navPlan" onclick="setViewMode('plan')" aria-pressed="false"
+                    class="nav-btn touch-target px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 transition">
+                    Plan 14 zile
+                </button>
+                <button id="themeToggle" onclick="toggleDarkMode()" aria-label="Comută tema întunecată"
+                    class="touch-target px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-amber-300 transition flex items-center justify-center">
+                    <svg id="sunIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                    <svg id="moonIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                    </svg>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Live Region Toast -->
+    <div id="toastBanner" role="status" aria-live="polite"
+        class="fixed bottom-6 right-6 z-50 hidden max-w-md rounded-2xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 px-5 py-3.5 text-sm font-medium shadow-xl border border-slate-700 dark:border-slate-200">
+        <span id="toastText"></span>
+    </div>
+
+    <!-- Main Content -->
+    <main id="main-content" class="flex-1 w-full max-w-[1040px] mx-auto px-5 sm:px-7 py-7 flex flex-col gap-6">
+
+        <!-- Storage Warning Banner (shown only if all persistent layers are blocked) -->
+        <div id="storageWarningBanner" role="alert"
+            class="hidden rounded-2xl border border-amber-300 bg-amber-50 dark:bg-amber-950/60 dark:border-amber-700 px-5 py-4 text-sm text-amber-950 dark:text-amber-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+                <p class="font-bold">Stocarea browserului este restricționată în acest cadru (iframe).</p>
+                <p class="text-amber-900 dark:text-amber-200">
+                    Progresul rămâne activ în sesiune; poți folosi oricând <strong>Backup / Cod</strong> pentru transfer.
+                </p>
+            </div>
+            <button onclick="openSyncModal()" class="touch-target shrink-0 px-4 py-2 rounded-xl font-semibold bg-amber-900 text-white dark:bg-amber-200 dark:text-slate-950">
+                Backup / Cod
+            </button>
+        </div>
+
+        <!-- Accessibility & Secondary Tools Bar -->
+        <section aria-label="Accesibilitate și unelte"
+            class="surface-card bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 flex flex-col gap-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2.5 text-sm">
+                    <span id="resumeIndicator" class="font-semibold text-slate-800 dark:text-slate-100">
+                        Reluat de la Toate zilele • Card 1/100
+                    </span>
+                    <span class="text-slate-300 dark:text-slate-700" aria-hidden="true">•</span>
+                    <span class="text-slate-500 dark:text-slate-400">Salvare la fiecare acțiune</span>
+                </div>
+
+                <!-- Secondary Tools: CSV, Backup/Sync, Reset -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="exportAnkiCsv()" class="touch-target px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition">
+                        Export .CSV
+                    </button>
+                    <button onclick="openSyncModal()" class="touch-target px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition">
+                        Backup / Cod
+                    </button>
+                    <button onclick="openResetModal()" class="touch-target px-3.5 py-2 rounded-xl text-sm font-medium bg-red-50 hover:bg-red-100 text-red-700 dark:bg-red-950/50 dark:text-red-300 border border-red-200 dark:border-red-900 transition">
+                        Reset
+                    </button>
+                </div>
+            </div>
+
+            <!-- Accessibility Controls Row -->
+            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 text-sm">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-slate-600 dark:text-slate-400 font-medium mr-1">Mărime text:</span>
+                    <button data-text-size="normal" onclick="setTextSize('normal')" class="text-size-btn touch-target px-3 py-1.5 rounded-xl font-medium border transition">Normal</button>
+                    <button data-text-size="large" onclick="setTextSize('large')" class="text-size-btn touch-target px-3 py-1.5 rounded-xl font-medium border transition">Mare</button>
+                    <button data-text-size="xlarge" onclick="setTextSize('xlarge')" class="text-size-btn touch-target px-3 py-1.5 rounded-xl font-medium border transition">Foarte mare</button>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <button id="contrastBtn" onclick="toggleHighContrast()" aria-pressed="false"
+                        class="touch-target px-3.5 py-1.5 rounded-xl font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition">
+                        Contrast ridicat
+                    </button>
+                    <button id="motionBtn" onclick="toggleReduceMotion()" aria-pressed="false"
+                        class="touch-target px-3.5 py-1.5 rounded-xl font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition">
+                        Reducere mișcare
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filters & Progress Card -->
+        <section aria-label="Filtre și progres"
+            class="surface-card bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 flex flex-col gap-5">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                <div class="flex flex-wrap items-center gap-2.5" role="group" aria-label="Filtru categorie">
+                    <button data-type="all" onclick="setTypeFilter('all')" class="type-btn touch-target px-4 py-2.5 rounded-xl text-sm font-semibold transition">
+                        Toate (100)
+                    </button>
+                    <button data-type="meds" onclick="setTypeFilter('meds')" class="type-btn touch-target px-4 py-2.5 rounded-xl text-sm font-semibold transition">
+                        Medicamente (86)
+                    </button>
+                    <button data-type="inv" onclick="setTypeFilter('inv')" class="type-btn touch-target px-4 py-2.5 rounded-xl text-sm font-semibold transition">
+                        Inventar (14)
+                    </button>
+                </div>
+
+                <!-- Progress Meter -->
+                <div class="flex flex-wrap items-center gap-4 min-w-[260px]">
+                    <div class="flex-1 min-w-[210px]">
+                        <div class="flex justify-between text-sm font-medium mb-1.5">
+                            <span class="text-slate-600 dark:text-slate-400">Progres știut</span>
+                            <span id="progressText" class="font-bold text-tealmed dark:text-teal-300">0 / 100 (0%)</span>
+                        </div>
+                        <div class="w-full h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressMeter">
+                            <div id="progressBar" class="h-full bg-tealmed dark:bg-teal-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <span id="reviewCountBadge" class="px-3 py-1.5 rounded-xl text-sm font-semibold bg-amber-50 text-amber-900 border border-amber-200 dark:bg-amber-950/50 dark:text-amber-200 dark:border-amber-800">
+                        0 de repetat
+                    </span>
+                </div>
+            </div>
+
+            <!-- Days Grid + Dropdown (ALL 14 days always visible) -->
+            <div class="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex flex-wrap items-center gap-2 text-sm">
+                        <span class="font-semibold text-slate-700 dark:text-slate-300">Zile active (Z1–Z14)</span>
+                        <span class="px-2.5 py-0.5 rounded-full text-xs bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                            Pauză: 31 dec &amp; 1 ian
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <label for="daySelect" class="text-sm text-slate-600 dark:text-slate-400">Salt rapid:</label>
+                        <select id="daySelect" onchange="setDayFilter(this.value === 'all' ? 'all' : Number(this.value))"
+                            class="touch-target px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                        </select>
+                    </div>
+                </div>
+
+                <div id="dayFilters" class="flex flex-wrap gap-2"></div>
+            </div>
+        </section>
+
+        <!-- VIEW 1: FLASHCARDS -->
+        <section id="flashcardView" aria-label="Studiu flashcard" class="flex flex-col items-center gap-6">
+            <!-- Card Meta Toolbar -->
+            <div class="w-full flex flex-wrap items-center justify-between gap-3 text-sm">
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <span class="font-semibold text-slate-700 dark:text-slate-200">
+                        Card <span id="currentCardIndex" class="font-bold">1</span> / <span id="totalCardsCount">100</span>
+                    </span>
+                    <span id="statusPill" class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                        Neînceput
+                    </span>
+                    <span id="repsPill" class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-600 dark:bg-slate-800/80 dark:text-slate-400">
+                        0 repetări
+                    </span>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <button id="shuffleBtn" onclick="toggleShuffleDeck()" class="touch-target px-4 py-2 rounded-xl text-sm font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+                        <span id="shuffleBtnLabel">Amestecă</span>
+                    </button>
+                    <button onclick="restartCurrentDay()" class="touch-target px-4 py-2 rounded-xl text-sm font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+                        Resetează ziua
+                    </button>
+                </div>
+            </div>
+
+            <!-- 3D Flip Card -->
+            <div class="w-full perspective-1200">
+                <div id="cardInner" onclick="flipCard()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();flipCard();}"
+                    role="button" tabindex="0" aria-label="Întoarce flashcardul"
+                    class="relative w-full min-h-[360px] sm:min-h-[400px] cursor-pointer transform-style-3d select-none">
+
+                    <!-- Front -->
+                    <div class="surface-card backface-hidden absolute inset-0 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-7 sm:p-10 flex flex-col justify-between">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span id="frontDayBadge" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                                Ziua 1 — 26 dec
+                            </span>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span id="frontVerifyBadge" class="hidden px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-900 dark:bg-amber-950/70 dark:text-amber-200 border border-amber-300 dark:border-amber-700">
+                                    ⚠ De verificat pe fișă
+                                </span>
+                                <span id="frontCatBadge" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-tealmed-soft text-tealmed">
+                                    Medicament
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="my-6 text-center space-y-3 max-w-2xl mx-auto">
+                            <p id="frontHintLabel" class="text-xs font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+                                Medicament #1 din 86
+                            </p>
+                            <h2 id="frontTitle" class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                                1. ADRENALINA
+                            </h2>
+                            <p id="frontSubtitle" class="text-base text-slate-600 dark:text-slate-300">
+                                Care este concentrația și denumirea alternativă?
+                            </p>
+                        </div>
+
+                        <div class="text-center text-sm text-slate-500 dark:text-slate-400">
+                            Apasă pe card sau folosește butonul de mai jos
+                        </div>
+                    </div>
+
+                    <!-- Back -->
+                    <div class="surface-card backface-hidden rotate-y-180 absolute inset-0 rounded-3xl bg-slate-900 dark:bg-slate-800 text-white border border-slate-700 p-7 sm:p-10 flex flex-col justify-between">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span id="backDayBadge" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-slate-100">
+                                Ziua 1 — 26 dec
+                            </span>
+                            <span id="backVerifyBadge" class="hidden px-3 py-1 rounded-full text-xs font-semibold bg-amber-400/20 text-amber-200 border border-amber-400/40">
+                                ⚠ Verificare scanare PDF
+                            </span>
+                        </div>
+
+                        <div id="backContent" class="my-5 space-y-4 overflow-y-auto max-h-[260px] pr-1"></div>
+
+                        <div class="text-center text-sm text-slate-300">
+                            Răspuns afișat • Apasă pentru a reveni pe față
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Explicit Flip CTA -->
+            <button onclick="flipCard()" class="touch-target w-full max-w-xl py-3.5 px-6 rounded-2xl text-base font-semibold bg-bluemed hover:bg-bluemed-dark text-white transition flex items-center justify-center gap-2.5">
+                <span>Întoarce cardul</span>
+                <kbd class="kbd-badge text-xs px-2 py-0.5 rounded bg-white/20">Space</kbd>
+            </button>
+
+            <!-- Learning Ratings & Navigation -->
+            <div class="w-full space-y-3.5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <button onclick="markCard('review')" class="touch-target py-4 px-5 rounded-2xl text-base font-semibold bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 dark:bg-amber-950/40 dark:hover:bg-amber-900/60 dark:text-amber-200 dark:border-amber-800 transition flex items-center justify-center gap-2.5">
+                        <span>De repetat</span>
+                        <kbd class="kbd-badge text-xs px-2 py-0.5 rounded bg-amber-200/80 dark:bg-amber-900 text-amber-950 dark:text-amber-100">2</kbd>
+                    </button>
+                    <button onclick="markCard('known')" class="touch-target py-4 px-5 rounded-2xl text-base font-semibold bg-tealmed hover:bg-tealmed-dark text-white transition flex items-center justify-center gap-2.5">
+                        <span>Știut</span>
+                        <kbd class="kbd-badge text-xs px-2 py-0.5 rounded bg-white/20">1</kbd>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3.5">
+                    <button onclick="prevCard()" class="touch-target py-3.5 px-5 rounded-2xl text-sm sm:text-base font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 transition flex items-center justify-center gap-2">
+                        <span>← Anterior</span>
+                    </button>
+                    <button onclick="nextCard()" class="touch-target py-3.5 px-5 rounded-2xl text-sm sm:text-base font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 transition flex items-center justify-center gap-2">
+                        <span>Următor →</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 2: LIST / TABLE -->
+        <section id="listView" aria-label="Listă și tabel rapid" class="hidden space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <label for="searchInput" class="sr-only">Caută medicament sau compartiment</label>
+                <input id="searchInput" type="search" oninput="handleSearchInput(this.value)"
+                    placeholder="Caută medicament, concentrație, denumire alternativă sau compartiment..."
+                    class="touch-target flex-1 px-4 py-3 rounded-2xl text-base bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                <span id="listCountBadge" class="text-sm font-semibold text-slate-600 dark:text-slate-400 shrink-0">
+                    100 rezultate
+                </span>
+            </div>
+
+            <div class="surface-card bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 text-xs uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                                <th class="py-3.5 px-4">Ziua</th>
+                                <th class="py-3.5 px-4">Tip</th>
+                                <th class="py-3.5 px-4">Element</th>
+                                <th class="py-3.5 px-4">Detalii</th>
+                                <th class="py-3.5 px-4 text-right">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="listTableBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 3: 14-DAY PLAN -->
+        <section id="planView" aria-label="Plan de studiu 14 zile" class="hidden space-y-4">
+            <div class="surface-card bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6">
+                <h2 class="text-lg font-bold text-slate-900 dark:text-white mb-1">Plan 14 zile active (26 dec 2026 – 10 ian 2027)</h2>
+                <p class="text-sm text-slate-600 dark:text-slate-400 mb-5">
+                    Pauză planificată pe 31 decembrie 2026 și 1 ianuarie 2027. Apasă pe o zi pentru a o deschide în flashcard-uri.
+                </p>
+                <div id="planGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Sync Code / Backup JSON Modal -->
+    <div id="syncModal" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-5">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 max-w-xl w-full p-6 space-y-4 shadow-xl max-h-[90vh] overflow-y-auto">
+            <div class="flex items-start justify-between gap-3">
+                <div>
+                    <h2 id="syncModalTitle" class="text-lg font-bold text-slate-900 dark:text-white">Backup / Cod de sincronizare</h2>
+                    <p class="text-sm text-slate-600 dark:text-slate-400">
+                        Opțional: copiază codul pentru alt dispozitiv/browser sau descarcă/încarcă fișierul JSON.
+                    </p>
+                </div>
+                <button onclick="closeSyncModal()" aria-label="Închide fereastra" class="touch-target px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 font-semibold">✕</button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <button onclick="copySyncCode()" class="touch-target px-4 py-2 rounded-xl text-sm font-semibold bg-tealmed hover:bg-tealmed-dark text-white transition">
+                    Copiază codul
+                </button>
+                <button onclick="exportProgressJson()" class="touch-target px-4 py-2 rounded-xl text-sm font-semibold bg-tealmed-soft text-tealmed border border-teal-200 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800 transition">
+                    Descarcă .JSON
+                </button>
+                <label class="touch-target px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition cursor-pointer inline-flex items-center">
+                    Încarcă .JSON
+                    <input type="file" accept=".json,application/json" onchange="importProgressJson(event)" class="sr-only">
+                </label>
+            </div>
+
+            <div class="space-y-2">
+                <label for="syncCodeTextarea" class="block text-sm font-semibold text-slate-700 dark:text-slate-300">
+                    Cod de sincronizare (poți lipi aici un cod salvat anterior):
+                </label>
+                <textarea id="syncCodeTextarea" rows="6"
+                    class="w-full p-3.5 rounded-2xl text-xs font-mono bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200"></textarea>
+            </div>
+
+            <div class="flex items-center justify-end gap-3 pt-1">
+                <button onclick="closeSyncModal()" class="touch-target px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition">
+                    Închide
+                </button>
+                <button onclick="applySyncCode()" class="touch-target px-4 py-2.5 rounded-xl text-sm font-semibold bg-bluemed hover:bg-bluemed-dark text-white transition">
+                    Aplică codul lipit
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reset Confirmation Modal -->
+    <div id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-5">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 max-w-md w-full p-6 space-y-4 shadow-xl">
+            <h2 id="resetModalTitle" class="text-lg font-bold text-slate-900 dark:text-white">Resetezi tot progresul?</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-300">
+                Se vor șterge stările „Știut” / „De repetat”, numărul de repetări și ordinea amestecată din toate straturile de salvare.
+            </p>
+            <div class="flex items-center justify-end gap-3 pt-2">
+                <button onclick="closeResetModal()" class="touch-target px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition">
+                    Anulează
+                </button>
+                <button onclick="confirmResetProgress()" class="touch-target px-4 py-2.5 rounded-xl text-sm font-semibold bg-red-600 hover:bg-red-700 text-white transition">
+                    Da, resetează
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // 1. SCHEDULE & COMPLETE DATASET (86 MEDS + 14 INV ZONES)
+        // ============================================================
+        const DAYS_META = [
+            { day: 1, date: '26 dec', label: 'Ziua 1 — 26 dec', short: 'Z1 • 26 dec' },
+            { day: 2, date: '27 dec', label: 'Ziua 2 — 27 dec', short: 'Z2 • 27 dec' },
+            { day: 3, date: '28 dec', label: 'Ziua 3 — 28 dec', short: 'Z3 • 28 dec' },
+            { day: 4, date: '29 dec', label: 'Ziua 4 — 29 dec', short: 'Z4 • 29 dec' },
+            { day: 5, date: '30 dec', label: 'Ziua 5 — 30 dec', short: 'Z5 • 30 dec' },
+            { day: 6, date: '2 ian',  label: 'Ziua 6 — 2 ian',  short: 'Z6 • 2 ian' },
+            { day: 7, date: '3 ian',  label: 'Ziua 7 — 3 ian',  short: 'Z7 • 3 ian' },
+            { day: 8, date: '4 ian',  label: 'Ziua 8 — 4 ian',  short: 'Z8 • 4 ian' },
+            { day: 9, date: '5 ian',  label: 'Ziua 9 — 5 ian',  short: 'Z9 • 5 ian' },
+            { day: 10, date: '6 ian', label: 'Ziua 10 — 6 ian', short: 'Z10 • 6 ian' },
+            { day: 11, date: '7 ian', label: 'Ziua 11 — 7 ian', short: 'Z11 • 7 ian' },
+            { day: 12, date: '8 ian', label: 'Ziua 12 — 8 ian', short: 'Z12 • 8 ian' },
+            { day: 13, date: '9 ian', label: 'Ziua 13 — 9 ian', short: 'Z13 • 9 ian' },
+            { day: 14, date: '10 ian', label: 'Ziua 14 — 10 ian', short: 'Z14 • 10 ian' },
+        ];
+
+        const MEDS_DATA = [
+            { id: 'med-1', day: 1, type: 'meds', num: 1, name: 'ADRENALINA', conc: '1 mg/1 ml', alt: 'Epinefrina' },
+            { id: 'med-2', day: 1, type: 'meds', num: 2, name: 'ATROPINA', conc: '1 mg/1 ml', alt: 'Sulfat de atropina' },
+            { id: 'med-3', day: 1, type: 'meds', num: 3, name: 'AMIODARONA', conc: '150 mg/3 ml', alt: 'Amiokordin, Cordarone, Sedacoron' },
+            { id: 'med-4', day: 1, type: 'meds', num: 4, name: 'ADENOZINA', conc: '10 mg/2 ml', alt: 'Adenocor, Fosfobion' },
+            { id: 'med-5', day: 1, type: 'meds', num: 5, name: 'XILINA', conc: '100 mg/10 ml; Spray 10%-38 g', alt: 'Lidocaina' },
+            { id: 'med-6', day: 1, type: 'meds', num: 6, name: 'GLUCONAT DE CALCIU', conc: '940 mg/10 ml', alt: '—' },
+            { id: 'med-7', day: 1, type: 'meds', num: 7, name: 'BICARBONAT DE SODIU', conc: '8,4% = 80 mmol/80 ml', alt: 'NaHCO3' },
+
+            { id: 'med-8', day: 2, type: 'meds', num: 8, name: 'SULFAT DE MAGNEZIU', conc: '2 g/10 ml', alt: 'MgSO4' },
+            { id: 'med-9', day: 2, type: 'meds', num: 9, name: 'ACID TRANEXAMIC', conc: '500 mg/5 ml', alt: 'Ugurol, Medsamic' },
+            { id: 'med-10', day: 2, type: 'meds', num: 10, name: 'FITOMENADIONA', conc: '10 mg/1 ml', alt: 'Vitamina K1' },
+            { id: 'med-11', day: 2, type: 'meds', num: 11, name: 'ETAMSILAT', conc: '250 mg/2 ml', alt: '—' },
+            { id: 'med-12', day: 2, type: 'meds', num: 12, name: 'ADRENOSTAZIN', conc: '1,5 mg/5 ml', alt: 'Carbazocrom' },
+            { id: 'med-13', day: 2, type: 'meds', num: 13, name: 'TRAMADOL', conc: '100 mg/2 ml', alt: 'Mabron, Urgendol, Tramal' },
+            { id: 'med-14', day: 2, type: 'meds', num: 14, name: 'MORFINA', conc: '20 mg/1 ml', alt: 'Sulfat de Morfina, Maracex' },
+
+            { id: 'med-15', day: 3, type: 'meds', num: 15, name: 'FENTANIL', conc: '100 mcg/2 ml; 500 mcg/10 ml', alt: '—' },
+            { id: 'med-16', day: 3, type: 'meds', num: 16, name: 'KETAMINA', conc: '500 mg/10 ml', alt: 'Calypsol, Ketalar' },
+            { id: 'med-17', day: 3, type: 'meds', num: 17, name: 'PARACETAMOL', conc: '1 g/100 ml flacon; Supozitoare 125 mg/250 mg', alt: 'Acetominofen, Perfalgan' },
+            { id: 'med-18', day: 3, type: 'meds', num: 18, name: 'ALGOCALMIN', conc: '1 g/2 ml', alt: 'Metamizol sodic' },
+            { id: 'med-19', day: 3, type: 'meds', num: 19, name: 'ALGIFEN', conc: '5 ml', alt: 'Piafen' },
+            { id: 'med-20', day: 3, type: 'meds', num: 20, name: 'NO-SPA', conc: '40 mg/2 ml', alt: 'Clorhidrat de Drotaverina' },
+            { id: 'med-21', day: 3, type: 'meds', num: 21, name: 'KETOPROFEN', conc: '100 mg/2 ml', alt: 'Ketonal' },
+
+            { id: 'med-22', day: 4, type: 'meds', num: 22, name: 'METOCLOPRAMID', conc: '10 mg/2 ml', alt: 'Primperan' },
+            { id: 'med-23', day: 4, type: 'meds', num: 23, name: 'OSETRON', conc: '4 mg/2 ml', alt: 'Ondasetron' },
+            { id: 'med-24', day: 4, type: 'meds', num: 24, name: 'CONTROLOC', conc: '40 mg pulbere', alt: 'Pantoprazol, Zencopan' },
+            { id: 'med-25', day: 4, type: 'meds', num: 25, name: 'NORADRENALINA', conc: '8 mg/8 ml', alt: 'Norepinefrina' },
+            { id: 'med-26', day: 4, type: 'meds', num: 26, name: 'DOPAMINA', conc: '50 mg/10 ml', alt: 'Clorhidrat de Dopamina' },
+            { id: 'med-27', day: 4, type: 'meds', num: 27, name: 'DOBUTAMINA', conc: '250 mg/20 ml', alt: 'Dobutrex' },
+            { id: 'med-28', day: 4, type: 'meds', num: 28, name: 'IZOPRENALINA', conc: '1 mg/5 ml', alt: '—' },
+
+            { id: 'med-29', day: 5, type: 'meds', num: 29, name: 'EFEDRINA', conc: '50 mg/1 ml', alt: 'Clorhidrat de efedrina', verifyNote: 'Verifică alinierea pe fișa scanată (medicamente 2026.pdf).' },
+            { id: 'med-30', day: 5, type: 'meds', num: 30, name: 'DIAZEPAM', conc: '10 mg/2 ml; 10 mg/2,5 ml (Desitin IR)', alt: 'Valium, Desitin IR' },
+            { id: 'med-31', day: 5, type: 'meds', num: 31, name: 'LORAZEPAM', conc: '4 mg/1 ml', alt: 'Anxiar, Temelor' },
+            { id: 'med-32', day: 5, type: 'meds', num: 32, name: 'MIDAZOLAM', conc: '50 mg/10 ml', alt: 'Dormicum, Fulsed, Versed, Hypnovel' },
+            { id: 'med-33', day: 5, type: 'meds', num: 33, name: 'LEVETIRACETAM', conc: '500 mg/5 ml sau 500 mg cpr', alt: 'Keppra' },
+            { id: 'med-34', day: 5, type: 'meds', num: 34, name: 'FENOBARBITAL', conc: '200 mg/2 ml', alt: 'Luminal' },
+            { id: 'med-35', day: 5, type: 'meds', num: 35, name: 'PROPOFOL', conc: '200 mg/20 ml', alt: 'Diprivane' },
+
+            { id: 'med-36', day: 6, type: 'meds', num: 36, name: 'ETOMIDAT', conc: '20 mg/10 ml', alt: 'Hipnomidate, Amidate' },
+            { id: 'med-37', day: 6, type: 'meds', num: 37, name: 'LYSTHENON', conc: '100 mg/5 ml', alt: 'Succinilcolina, Clorura de suxametoniu' },
+            { id: 'med-38', day: 6, type: 'meds', num: 38, name: 'ESMERON', conc: '100 mg/10 ml', alt: 'Rocuronium, Bromura de rocuroniu' },
+            { id: 'med-39', day: 6, type: 'meds', num: 39, name: 'TRACRIUM', conc: '500 mg/5 ml', alt: 'Atracurium, Besilat de Atracurium' },
+            { id: 'med-40', day: 6, type: 'meds', num: 40, name: 'HSHC', conc: '100 mg/flacon + alcool benzilic 2 ml', alt: 'Hemisuccinat de Hidrocortizon' },
+            { id: 'med-41', day: 6, type: 'meds', num: 41, name: 'DEXAMETAZONA', conc: '8 mg/2 ml', alt: '—' },
+
+            { id: 'med-42', day: 7, type: 'meds', num: 42, name: 'LEMODSOLU', conc: '125 mg/flacon + 2 ml solvent; 500 mg/flacon + 8 ml solvent', alt: 'Solumedrol, Metilprednisolon' },
+            { id: 'med-43', day: 7, type: 'meds', num: 43, name: 'DERMODRIN', conc: '30 mg/2 ml', alt: 'Difenhidramina', verifyNote: 'În scanarea PDF apare 0 mg/2 ml — verifică concentrația.' },
+            { id: 'med-44', day: 7, type: 'meds', num: 44, name: 'VITAMINA B1', conc: '100 mg/2 ml', alt: 'Clorhidrat de tiamina' },
+            { id: 'med-45', day: 7, type: 'meds', num: 45, name: 'VITAMINA B6', conc: '50 mg/2 ml', alt: 'Clorhidrat de piridoxina' },
+            { id: 'med-46', day: 7, type: 'meds', num: 46, name: 'MEMOTAL', conc: '1 g/5 ml', alt: 'Piracetam' },
+            { id: 'med-47', day: 7, type: 'meds', num: 47, name: 'NITROGLICERINA', conc: '10 mg/10 ml; Nitromint 0,4 mg/puf', alt: 'NTG, Nitronal, Trinitosan, Trinitrat de gliceril, Nitrolingual, Nitromint' },
+
+            { id: 'med-48', day: 8, type: 'meds', num: 48, name: 'FUROSEMID', conc: '20 mg/2 ml', alt: 'Lasix', verifyNote: 'În scanarea PDF apare 0 mg/2 ml — verifică concentrația.' },
+            { id: 'med-49', day: 8, type: 'meds', num: 49, name: 'ENAP', conc: '1,25 mg/1 ml; 10 mg/cp', alt: 'Enalapril, Enalaprilat' },
+            { id: 'med-50', day: 8, type: 'meds', num: 50, name: 'BETALOC', conc: '5 mg/5 ml; 50 mg/cpr', alt: 'Metoprolol' },
+            { id: 'med-51', day: 8, type: 'meds', num: 51, name: 'TACHYBEN', conc: '25 mg/5 ml; 100 mg/20 ml', alt: 'Uradipil' },
+            { id: 'med-52', day: 8, type: 'meds', num: 52, name: 'NIMOTOP', conc: '10 mg/50 ml', alt: 'Nimodipina' },
+            { id: 'med-53', day: 8, type: 'meds', num: 53, name: 'NICARDIPINA', conc: '10 mg/10 ml', alt: '—' },
+
+            { id: 'med-54', day: 9, type: 'meds', num: 54, name: 'DIGOXIN', conc: '0,5 mg/2 ml', alt: 'Digoxina' },
+            { id: 'med-55', day: 9, type: 'meds', num: 55, name: 'VERAPAMIL', conc: '5 mg/2 ml', alt: 'Isoptin' },
+            { id: 'med-56', day: 9, type: 'meds', num: 56, name: 'HEPARINA', conc: '25000 UI/5 ml', alt: '—' },
+            { id: 'med-57', day: 9, type: 'meds', num: 57, name: 'CLEXANE', conc: '6000 UI = 60 mg/0,6 ml; 8000 UI = 80 mg/0,8 ml', alt: 'Enoxaparina sodica' },
+            { id: 'med-58', day: 9, type: 'meds', num: 58, name: 'FRAGMIN', conc: '5000 UI/0,2 ml', alt: 'Dalteparina' },
+            { id: 'med-59', day: 9, type: 'meds', num: 59, name: 'METALYSE', conc: '10000 UI = 50 mg/10 ml', alt: 'Tenecteplaza' },
+
+            { id: 'med-60', day: 10, type: 'meds', num: 60, name: 'ACTILYSE', conc: '50 mg/50 ml', alt: 'Alteplaza' },
+            { id: 'med-61', day: 10, type: 'meds', num: 61, name: 'CEFORT', conc: '1 g pulbere', alt: 'Ceftriaxona' },
+            { id: 'med-62', day: 10, type: 'meds', num: 62, name: 'CEFUROXIMA', conc: '1,5 g pulbere', alt: '—' },
+            { id: 'med-63', day: 10, type: 'meds', num: 63, name: 'METRONIDAZOL', conc: '500 mg/100 ml', alt: '—' },
+            { id: 'med-64', day: 10, type: 'meds', num: 64, name: 'MIOFILIN', conc: '240 mg/10 ml', alt: 'Amiofilin' },
+            { id: 'med-65', day: 10, type: 'meds', num: 65, name: 'VENTOLIN', conc: '0,1 mg/puf; 50 mg/10 ml - nebulizare', alt: 'Salbutamol' },
+
+            { id: 'med-66', day: 11, type: 'meds', num: 66, name: 'IPRATROPIU', conc: '500 mcg/2 ml', alt: 'Ipratom, Bromura de Ipratropiu' },
+            { id: 'med-67', day: 11, type: 'meds', num: 67, name: 'INSULINA', conc: '1000 UI/10 ml', alt: 'Humulin R' },
+            { id: 'med-68', day: 11, type: 'meds', num: 68, name: 'GLUCOZA 5%', conc: '25 g/500 ml', alt: 'G-5' },
+            { id: 'med-69', day: 11, type: 'meds', num: 69, name: 'GLUCOZA 10%', conc: '50 g/500 ml', alt: 'G-10' },
+            { id: 'med-70', day: 11, type: 'meds', num: 70, name: 'GLUCOZA 33%', conc: '3,3 g/10 ml', alt: 'G-33' },
+            { id: 'med-71', day: 11, type: 'meds', num: 71, name: 'NALOXONA', conc: '0,4 mg/1 ml', alt: 'Narcan, Nexodal, Forvel' },
+
+            { id: 'med-72', day: 12, type: 'meds', num: 72, name: 'ANEXATE', conc: '0,5 mg/5 ml', alt: 'Flumazenil' },
+            { id: 'med-73', day: 12, type: 'meds', num: 73, name: 'ALPRAZOLAM', conc: '0,5 mg/cp', alt: 'Xanax, Prazolex' },
+            { id: 'med-74', day: 12, type: 'meds', num: 74, name: 'BRILIQUE', conc: '90 mg/cp', alt: 'Ticagrelor, Orebriton' },
+            { id: 'med-75', day: 12, type: 'meds', num: 75, name: 'ASPIRINA', conc: '500 mg/cp', alt: 'Acid acetilsalicilic' },
+            { id: 'med-76', day: 12, type: 'meds', num: 76, name: 'LORATADINA', conc: '10 mg/cp', alt: 'Lorastamin' },
+            { id: 'med-77', day: 12, type: 'meds', num: 77, name: 'TIAPRIDAL', conc: '100 mg/cp', alt: '—' },
+
+            { id: 'med-78', day: 13, type: 'meds', num: 78, name: 'CLOPIDOGREL', conc: '75 mg/cp', alt: 'Plavix, Trombex' },
+            { id: 'med-79', day: 13, type: 'meds', num: 79, name: 'SORTIS', conc: '80 mg/cp', alt: 'Atorvastatina, Atoris, Torvacard' },
+            { id: 'med-80', day: 13, type: 'meds', num: 80, name: 'FELODIPINA', conc: '5 mg/cpr; 10 mg/cpr', alt: 'Auronal, Sistar' },
+            { id: 'med-81', day: 13, type: 'meds', num: 81, name: 'MANITOL', conc: '50 g/250 ml = 20%; 37,5 g/250 ml = 15%', alt: 'Osmofundin' },
+            { id: 'med-82', day: 13, type: 'meds', num: 82, name: 'NaCl 0.9%', conc: '0,9 g/100 ml = 0,9%; 4,5 g/500 ml = 0,9%', alt: 'Clorura de Sodiu, Ser Fiziologic' },
+
+            { id: 'med-83', day: 14, type: 'meds', num: 83, name: 'NaCl 5.85%', conc: '5,85 g/100 ml = 5,85%', alt: 'Clorura de Sodiu, Ser Hiperton' },
+            { id: 'med-84', day: 14, type: 'meds', num: 84, name: 'KCl', conc: '7,45 g/100 ml = 7,45%', alt: 'Clorura de Potasiu' },
+            { id: 'med-85', day: 14, type: 'meds', num: 85, name: 'Ringer Lactat', conc: '—', alt: 'Solutie Hartmann' },
+            { id: 'med-86', day: 14, type: 'meds', num: 86, name: 'Gelofusine', conc: '20 g/500 ml = 4%', alt: '—' },
+        ];
+
+        const INV_DATA = [
+            { id: 'inv-1', day: 1, type: 'inv', name: 'Compartiment Oxigen + Aparatură', details: 'Butelie mare stg/dr, butelie portabilă stg/dr, măști O2 adult/pedi; Corpuls (EKG 4/12, SPO2, TA, capno); Aspirator; Injectomate (2); Spencer; Ventilator.' },
+            { id: 'inv-2', day: 2, type: 'inv', name: 'Trauma (Exterior + Interior / Dulap 11)', details: 'Exterior: scaun, KED, prelată, vacuum adult/pedi, atele, pompă vacuum. Interior (Dulap 11): combinezoane, kit arsuri, R1–R4 (spider, tracțiune femurală, fixatoare, pelvic binder).' },
+            { id: 'inv-3', day: 3, type: 'inv', name: 'Valiza Respirator', details: 'IGel #3–#5, balon adult, măști, filtre IOT, pipe Guedel, sonde moi/NG, trusă laringoscop (Mac/Miller), sonde IOT #5–#9, compartiment geam.' },
+            { id: 'inv-4', day: 4, type: 'inv', name: 'Valiza Circulator', details: 'Compartiment liber, compartiment vene (branule #14–#26, seringi, garou), compartiment geam (seringi 50ml, prelungitoare, patch-uri, BIG IO).' },
+            { id: 'inv-5', day: 5, type: 'inv', name: 'Valiza Pedi', details: 'Balon NN/copil, măști #0–#2, sonde IOT pedi, laringoscop pedi, IGel #1/#2, sonde NG pedi, compartiment geam, BIG IO, branule, Paracetamol, Desitin.' },
+            { id: 'inv-6', day: 6, type: 'inv', name: 'Mapa Roșie + Mapa Neagră', details: 'Mapa Roșie (urgențe/RSI). Mapa Neagră: R1–R6 dreapta (Adrenalină 15, Atropină 3 etc.), R1–R4 stânga + comprimate.' },
+            { id: 'inv-7', day: 7, type: 'inv', name: 'Dulapul 1–3', details: 'Dulap 1: soluții, perfuzoare, seringi. Dulap 2: măști O2 adult/pedi, sonde NG. Dulap 3: tăvițe, antiseptice, cărbune activ, sondaj urinar, saci.' },
+            { id: 'inv-8', day: 8, type: 'inv', name: 'Dulapul 4', details: 'Dreapta (circulator: dren toracic, CVC, sutură, chirurgical). Stânga (CA dificilă: IGel, bujii, Quick Trach, traheostomă, laringoscop pedi).' },
+            { id: 'inv-9', day: 9, type: 'inv', name: 'Dulapul 5 Ușa', details: 'R1 (Adrenalină 6, Atropină 4, Amiodaronă 8...), R2 (Diazepam, antidoturi, hemostatice), R3 (NA, Dopamină, Betaloc, NTG), R4 (Midazolam, analgezice).' },
+            { id: 'inv-10', day: 10, type: 'inv', name: 'Dulapul 5 Rafturi', details: 'Raft 1 (Lemodsolu, HSHC, Cefort), Raft 2 (comprimate, Adrenalină 20, Atropină 10, Furosemid 10), Raft 3 (Actilyse, Acuvein), Raft 4 (Ecograf).' },
+            { id: 'inv-11', day: 11, type: 'inv', name: 'Dulapul 6–7', details: 'Dulap 6: seringi 50ml, prelungitoare, FFP2, glucotester, branule. Dulap 7: electrozi EKG, patch-uri, pulsoximetre, hârtie EKG, capno, padele NN.' },
+            { id: 'inv-12', day: 12, type: 'inv', name: 'Dulapul 8–9', details: 'Boxa Caldă (Dulap 8): NaCl, Glucoze, Ringer, Osmofundin, Paracetamol, Bicarbonat. Boxa Rece (Dulap 9): Clexane, Propofol, Etomidat, Esmeron, Lysthenon, Tracrium, Insulină.' },
+            { id: 'inv-13', day: 13, type: 'inv', name: 'Dulapul 10', details: 'Sus: căi aeriene, baloane, sonde IOT #7–#9. Jos: comprese, vacutainere, ace sutură, BIG/IO, Gelofusine, NaCl 5,85%, KCl.' },
+            { id: 'inv-14', day: 14, type: 'inv', name: 'EXTRA + Simulare', details: 'Mănuși, senzor CO, kit plan roșu, lanterne, GoPro, gulere cervicale, chingi, kituri, căști, targă lopată, backboard, tabletă, laptop.' },
+        ];
+
+        const ALL_CARDS = [...MEDS_DATA, ...INV_DATA];
+
+        // Storage keys & IndexedDB config
+        const LS_KEY_V7 = 'medicamente_2026_state_v7';
+        const LS_KEY_V6 = 'medicamente_2026_state_v6';
+        const LS_KEY_V5 = 'medicamente_2026_state_v5';
+        const LS_KEY_V4 = 'medicamente_2026_state_v4';
+        const LS_KEY_V3 = 'medicamente_2026_progress_v3';
+        const COOKIE_KEY_V7 = 'smurd_v7_meta';
+
+        const IDB_NAME = 'smurd_flashcards_db';
+        const IDB_STORE = 'progress';
+        const IDB_KEY = 'state_v7';
+        const WINDOW_NAME_PREFIX = 'SMURD_V7_STATE:';
+
+        // ============================================================
+        // 2. MULTI-LAYER AUTOSAVE ENGINE (150ms debounce + flush + heartbeat)
+        // ============================================================
+        function defaultState() {
+            return {
+                version: 7,
+                updatedAt: null,
+                cards: {},
+                lastDay: 'all',
+                filterType: 'all',
+                viewMode: 'cards',
+                searchQuery: '',
+                theme: 'light',
+                textSize: 'normal',
+                highContrast: false,
+                reduceMotion: false,
+                shuffled: false,
+                deckOrder: [],
+                cardIndex: 0,
+                isFlipped: false
+            };
+        }
+
+        let state = defaultState();
+        let activeDeck = [];
+        let toastTimer = null;
+        let debounceTimer = null;
+        let isDirty = false;
+        let storageStatus = { lsOk: false, idbOk: false, cookieOk: false, winOk: false };
+
+        function normalizeState(raw) {
+            const fallback = defaultState();
+            if (!raw || typeof raw !== 'object') return null;
+            const dayNum = Number(raw.lastDay);
+            const validDay = raw.lastDay === 'all' || (Number.isInteger(dayNum) && dayNum >= 1 && dayNum <= 14)
+                ? (raw.lastDay === 'all' ? 'all' : dayNum)
+                : 'all';
+            return {
+                ...fallback,
+                ...raw,
+                version: 7,
+                updatedAt: typeof raw.updatedAt === 'string' ? raw.updatedAt : null,
+                cards: raw.cards && typeof raw.cards === 'object' ? raw.cards : {},
+                lastDay: validDay,
+                filterType: ['all', 'meds', 'inv'].includes(raw.filterType) ? raw.filterType : 'all',
+                viewMode: ['cards', 'list', 'plan'].includes(raw.viewMode) ? raw.viewMode : 'cards',
+                searchQuery: typeof raw.searchQuery === 'string' ? raw.searchQuery : '',
+                theme: raw.theme === 'dark' ? 'dark' : 'light',
+                textSize: ['normal', 'large', 'xlarge'].includes(raw.textSize) ? raw.textSize : 'normal',
+                highContrast: Boolean(raw.highContrast),
+                reduceMotion: Boolean(raw.reduceMotion),
+                shuffled: Boolean(raw.shuffled),
+                deckOrder: Array.isArray(raw.deckOrder) ? raw.deckOrder : [],
+                cardIndex: Number.isInteger(raw.cardIndex) && raw.cardIndex >= 0 ? raw.cardIndex : 0,
+                isFlipped: Boolean(raw.isFlipped)
+            };
+        }
+
+        function readLocalStorageState(key) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function writeLocalStorageDual(serialized) {
+            let ok = false;
+            try {
+                localStorage.setItem(LS_KEY_V7, serialized);
+                ok = true;
+            } catch (e) {
+                ok = false;
+            }
+            try {
+                localStorage.setItem(LS_KEY_V6, serialized);
+            } catch (e) {
+                // Mirror best-effort
+            }
+            storageStatus.lsOk = ok;
+            return ok;
+        }
+
+        function writeCookieFallback(snapshot) {
+            try {
+                const compact = JSON.stringify({
+                    u: snapshot.updatedAt,
+                    d: snapshot.lastDay,
+                    t: snapshot.filterType,
+                    v: snapshot.viewMode,
+                    i: snapshot.cardIndex,
+                    th: snapshot.theme
+                });
+                if (compact.length > 3500) return false;
+                document.cookie = `${COOKIE_KEY_V7}=${encodeURIComponent(compact)}; max-age=31536000; path=/; SameSite=Lax`;
+                storageStatus.cookieOk = document.cookie.indexOf(COOKIE_KEY_V7 + '=') !== -1;
+                return storageStatus.cookieOk;
+            } catch (e) {
+                storageStatus.cookieOk = false;
+                return false;
+            }
+        }
+
+        function readCookieFallback() {
+            try {
+                const match = document.cookie.match(new RegExp('(?:^|; )' + COOKIE_KEY_V7 + '=([^;]*)'));
+                if (!match) return null;
+                const c = JSON.parse(decodeURIComponent(match[1]));
+                return {
+                    updatedAt: c.u || null,
+                    lastDay: c.d ?? 'all',
+                    filterType: c.t || 'all',
+                    viewMode: c.v || 'cards',
+                    cardIndex: c.i || 0,
+                    theme: c.th || 'light'
+                };
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function writeWindowNameFallback(serialized) {
+            try {
+                const current = window.name || '';
+                const idx = current.indexOf(WINDOW_NAME_PREFIX);
+                const prefix = idx === -1 ? current : current.slice(0, idx);
+                window.name = prefix + WINDOW_NAME_PREFIX + serialized;
+                storageStatus.winOk = true;
+                return true;
+            } catch (e) {
+                storageStatus.winOk = false;
+                return false;
+            }
+        }
+
+        function readWindowNameFallback() {
+            try {
+                const name = window.name || '';
+                const idx = name.indexOf(WINDOW_NAME_PREFIX);
+                if (idx === -1) return null;
+                return JSON.parse(name.slice(idx + WINDOW_NAME_PREFIX.length));
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function openIDB() {
+            return new Promise((resolve, reject) => {
+                if (!('indexedDB' in window)) {
+                    reject(new Error('IndexedDB unsupported'));
+                    return;
+                }
+                const req = indexedDB.open(IDB_NAME, 1);
+                req.onupgradeneeded = () => {
+                    const db = req.result;
+                    if (!db.objectStoreNames.contains(IDB_STORE)) {
+                        db.createObjectStore(IDB_STORE);
+                    }
+                };
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error || new Error('IDB open failed'));
+            });
+        }
+
+        async function readIDBState() {
+            try {
+                const db = await openIDB();
+                return await new Promise((resolve, reject) => {
+                    const tx = db.transaction(IDB_STORE, 'readonly');
+                    const store = tx.objectStore(IDB_STORE);
+                    const req = store.get(IDB_KEY);
+                    req.onsuccess = () => resolve(req.result || null);
+                    req.onerror = () => reject(req.error);
+                });
+            } catch (e) {
+                return null;
+            }
+        }
+
+        async function writeIDBState(snapshot) {
+            try {
+                const db = await openIDB();
+                await new Promise((resolve, reject) => {
+                    const tx = db.transaction(IDB_STORE, 'readwrite');
+                    const store = tx.objectStore(IDB_STORE);
+                    store.put(snapshot, IDB_KEY);
+                    tx.oncomplete = () => resolve();
+                    tx.onerror = () => reject(tx.error);
+                });
+                storageStatus.idbOk = true;
+                return true;
+            } catch (e) {
+                storageStatus.idbOk = false;
+                return false;
+            }
+        }
+
+        function migrateLegacyStates() {
+            const candidates = [
+                readLocalStorageState(LS_KEY_V6),
+                readLocalStorageState(LS_KEY_V5),
+                readLocalStorageState(LS_KEY_V4),
+                (() => {
+                    const v3 = readLocalStorageState(LS_KEY_V3);
+                    return v3 ? { ...v3, viewMode: v3.viewMode === 'table' ? 'list' : 'cards' } : null;
+                })()
+            ];
+            return pickNewestState(candidates);
+        }
+
+        function pickNewestState(candidates) {
+            let best = null;
+            let bestTs = -1;
+            for (const c of candidates) {
+                const norm = normalizeState(c);
+                if (!norm) continue;
+                const ts = norm.updatedAt ? Date.parse(norm.updatedAt) : 0;
+                if (ts >= bestTs) {
+                    bestTs = ts;
+                    best = norm;
+                }
+            }
+            return best;
+        }
+
+        function formatTime(iso) {
+            if (!iso) return '--:--';
+            try {
+                return new Date(iso).toLocaleTimeString('ro-RO', { hour: '2-digit', minute: '2-digit' });
+            } catch (e) {
+                return '--:--';
+            }
+        }
+
+        function updateStorageBadges() {
+            const hhmm = formatTime(state.updatedAt);
+            const badge = document.getElementById('saveStatusBadge');
+            const dot = document.getElementById('storageDot');
+            const layers = document.getElementById('layersBadge');
+            const warn = document.getElementById('storageWarningBanner');
+
+            const activeLayers = [];
+            if (storageStatus.lsOk) activeLayers.push('localStorage');
+            if (storageStatus.idbOk) activeLayers.push('IndexedDB');
+            if (storageStatus.cookieOk) activeLayers.push('cookie');
+            if (storageStatus.winOk && !storageStatus.lsOk) activeLayers.push('window.name');
+
+            layers.textContent = activeLayers.length > 0
+                ? `straturi: ${activeLayers.join(' + ')}`
+                : 'straturi: sesiune';
+
+            if (activeLayers.length > 0) {
+                badge.textContent = isDirty ? `Salvare... • ${hhmm}` : `Salvat automat • ${hhmm}`;
+                warn.classList.add('hidden');
+                dot.className = 'w-2 h-2 rounded-full bg-tealmed dark:bg-teal-400';
+            } else {
+                badge.textContent = `Sesiune temporară • ${hhmm}`;
+                warn.classList.remove('hidden');
+                dot.className = 'w-2 h-2 rounded-full bg-amber-500';
+            }
+        }
+
+        function writeAllLayersNow() {
+            state.updatedAt = new Date().toISOString();
+            const snapshot = normalizeState(state);
+            const serialized = JSON.stringify(snapshot);
+
+            writeLocalStorageDual(serialized);
+            writeCookieFallback(snapshot);
+            writeWindowNameFallback(serialized);
+            writeIDBState(snapshot).finally(updateStorageBadges);
+
+            isDirty = false;
+            updateStorageBadges();
+        }
+
+        function scheduleAutosave(immediate = false) {
+            isDirty = true;
+            updateStorageBadges();
+            clearTimeout(debounceTimer);
+            if (immediate) {
+                writeAllLayersNow();
+            } else {
+                debounceTimer = setTimeout(() => {
+                    writeAllLayersNow();
+                }, 150);
+            }
+        }
+
+        function flushOnExit() {
+            clearTimeout(debounceTimer);
+            writeAllLayersNow();
+        }
+
+        function showToast(msg) {
+            const banner = document.getElementById('toastBanner');
+            document.getElementById('toastText').textContent = msg;
+            banner.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => banner.classList.add('hidden'), 2600);
+        }
+
+        function getCardRecord(id) {
+            return state.cards[id] || { status: 'unseen', reps: 0 };
+        }
+
+        // ============================================================
+        // 3. ACCESSIBILITY & THEME SETTINGS
+        // ============================================================
+        function applyAccessibilitySettings() {
+            const html = document.documentElement;
+            html.classList.toggle('dark', state.theme === 'dark');
+            html.classList.toggle('high-contrast', Boolean(state.highContrast));
+            html.classList.toggle('reduce-motion', Boolean(state.reduceMotion));
+
+            html.classList.remove('text-size-normal', 'text-size-large', 'text-size-xlarge');
+            const size = ['normal', 'large', 'xlarge'].includes(state.textSize) ? state.textSize : 'normal';
+            html.classList.add(`text-size-${size}`);
+
+            document.getElementById('sunIcon').classList.toggle('hidden', state.theme !== 'dark');
+            document.getElementById('moonIcon').classList.toggle('hidden', state.theme === 'dark');
+
+            document.querySelectorAll('.text-size-btn').forEach(btn => {
+                const active = btn.dataset.textSize === size;
+                btn.className = active
+                    ? 'text-size-btn touch-target px-3 py-1.5 rounded-xl font-semibold border border-bluemed bg-bluemed text-white transition'
+                    : 'text-size-btn touch-target px-3 py-1.5 rounded-xl font-medium border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 transition';
+            });
+
+            const contrastBtn = document.getElementById('contrastBtn');
+            contrastBtn.setAttribute('aria-pressed', String(Boolean(state.highContrast)));
+            contrastBtn.className = state.highContrast
+                ? 'touch-target px-3.5 py-1.5 rounded-xl font-semibold bg-slate-900 text-white dark:bg-white dark:text-slate-900 transition'
+                : 'touch-target px-3.5 py-1.5 rounded-xl font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition';
+
+            const motionBtn = document.getElementById('motionBtn');
+            motionBtn.setAttribute('aria-pressed', String(Boolean(state.reduceMotion)));
+            motionBtn.className = state.reduceMotion
+                ? 'touch-target px-3.5 py-1.5 rounded-xl font-semibold bg-slate-900 text-white dark:bg-white dark:text-slate-900 transition'
+                : 'touch-target px-3.5 py-1.5 rounded-xl font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition';
+        }
+
+        function toggleDarkMode() {
+            state.theme = state.theme === 'dark' ? 'light' : 'dark';
+            applyAccessibilitySettings();
+            scheduleAutosave(true);
+        }
+
+        function setTextSize(size) {
+            state.textSize = size;
+            applyAccessibilitySettings();
+            scheduleAutosave(true);
+        }
+
+        function toggleHighContrast() {
+            state.highContrast = !state.highContrast;
+            applyAccessibilitySettings();
+            scheduleAutosave(true);
+        }
+
+        function toggleReduceMotion() {
+            state.reduceMotion = !state.reduceMotion;
+            applyAccessibilitySettings();
+            scheduleAutosave(true);
+        }
+
+        // ============================================================
+        // 4. VIEW MODES & FILTERS
+        // ============================================================
+        function applyViewMode() {
+            const mode = ['cards', 'list', 'plan'].includes(state.viewMode) ? state.viewMode : 'cards';
+            document.getElementById('flashcardView').classList.toggle('hidden', mode !== 'cards');
+            document.getElementById('listView').classList.toggle('hidden', mode !== 'list');
+            document.getElementById('planView').classList.toggle('hidden', mode !== 'plan');
+
+            const map = { navCards: 'cards', navList: 'list', navPlan: 'plan' };
+            Object.entries(map).forEach(([id, val]) => {
+                const btn = document.getElementById(id);
+                const active = mode === val;
+                btn.setAttribute('aria-pressed', String(active));
+                btn.className = active
+                    ? 'nav-btn touch-target px-4 py-2.5 rounded-xl text-sm font-semibold bg-tealmed text-white transition'
+                    : 'nav-btn touch-target px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 transition';
+            });
+
+            if (mode === 'list') {
+                document.getElementById('searchInput').value = state.searchQuery || '';
+                renderListView();
+            }
+            if (mode === 'plan') renderPlanView();
+        }
+
+        function setViewMode(mode) {
+            state.viewMode = mode;
+            applyViewMode();
+            scheduleAutosave(true);
+        }
+
+        function handleSearchInput(val) {
+            state.searchQuery = val;
+            renderListView();
+            scheduleAutosave(false);
+        }
+
+        function renderDayFilters() {
+            const container = document.getElementById('dayFilters');
+            const select = document.getElementById('daySelect');
+
+            select.innerHTML = `<option value="all">Toate zilele (Z1–Z14)</option>` +
+                DAYS_META.map(d => `<option value="${d.day}">${d.label}</option>`).join('');
+            select.value = String(state.lastDay);
+
+            const allActive = state.lastDay === 'all';
+            let html = `<button onclick="setDayFilter('all')"
+                class="touch-target px-3.5 py-2 rounded-xl text-sm font-semibold transition ${allActive
+                    ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
+                    : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200'}">Toate zilele</button>`;
+
+            DAYS_META.forEach(d => {
+                const active = state.lastDay === d.day;
+                html += `<button onclick="setDayFilter(${d.day})"
+                    class="touch-target px-3.5 py-2 rounded-xl text-sm font-medium transition ${active
+                        ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 font-semibold'
+                        : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200'}">${d.short}</button>`;
+            });
+            container.innerHTML = html;
+        }
+
+        function applyTypeButtons() {
+            document.querySelectorAll('.type-btn').forEach(btn => {
+                const active = btn.dataset.type === state.filterType;
+                btn.className = active
+                    ? 'type-btn touch-target px-4 py-2.5 rounded-xl text-sm font-semibold bg-bluemed text-white transition'
+                    : 'type-btn touch-target px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 transition';
+            });
+        }
+
+        function setDayFilter(day) {
+            state.lastDay = day;
+            state.cardIndex = 0;
+            state.isFlipped = false;
+            renderDayFilters();
+            rebuildDeck(false);
+            scheduleAutosave(true);
+        }
+
+        function setTypeFilter(type) {
+            state.filterType = type;
+            state.cardIndex = 0;
+            state.isFlipped = false;
+            applyTypeButtons();
+            rebuildDeck(false);
+            scheduleAutosave(true);
+        }
+
+        function restartCurrentDay() {
+            state.cardIndex = 0;
+            state.isFlipped = false;
+            updateCardView();
+            scheduleAutosave(true);
+            showToast('Ai revenit la primul card din selecția curentă.');
+        }
+
+        function rebuildDeck(preserveIndex = true) {
+            const base = ALL_CARDS.filter(card => {
+                const matchDay = state.lastDay === 'all' || card.day === state.lastDay;
+                const matchType = state.filterType === 'all' || card.type === state.filterType;
+                return matchDay && matchType;
+            });
+
+            if (state.shuffled && state.deckOrder.length > 0) {
+                const orderMap = new Map(state.deckOrder.map((id, idx) => [id, idx]));
+                activeDeck = [...base].sort((a, b) => (orderMap.get(a.id) ?? 9999) - (orderMap.get(b.id) ?? 9999));
+            } else {
+                activeDeck = base;
+            }
+
+            if (!preserveIndex || state.cardIndex >= activeDeck.length) {
+                state.cardIndex = 0;
+            }
+
+            document.getElementById('shuffleBtnLabel').textContent = state.shuffled ? 'Amestecat ✓' : 'Amestecă';
+            updateCardView();
+            renderListView();
+            updateProgressStats();
+        }
+
+        function toggleShuffleDeck() {
+            if (!state.shuffled) {
+                const ids = ALL_CARDS.map(c => c.id);
+                for (let i = ids.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [ids[i], ids[j]] = [ids[j], ids[i]];
+                }
+                state.shuffled = true;
+                state.deckOrder = ids;
+                state.cardIndex = 0;
+                state.isFlipped = false;
+                showToast('Ordinea amestecată a fost salvată.');
+            } else {
+                state.shuffled = false;
+                state.deckOrder = [];
+                state.cardIndex = 0;
+                state.isFlipped = false;
+                showToast('S-a revenit la ordinea originală.');
+            }
+            rebuildDeck(false);
+            scheduleAutosave(true);
+        }
+
+        function getDayMeta(dayNum) {
+            return DAYS_META.find(d => d.day === dayNum) || { date: '', label: `Ziua ${dayNum}`, short: `Z${dayNum}` };
+        }
+
+        function updateResumeIndicator() {
+            const total = activeDeck.length;
+            const dayLabel = state.lastDay === 'all' ? 'Toate zilele' : `Ziua ${state.lastDay}`;
+            const cardPos = total > 0 ? `${state.cardIndex + 1}/${total}` : '0/0';
+            document.getElementById('resumeIndicator').textContent = `Reluat de la ${dayLabel} • Card ${cardPos}`;
+        }
+
+        // ============================================================
+        // 5. FLASHCARD ACTIONS
+        // ============================================================
+        function updateCardView() {
+            document.getElementById('cardInner').classList.toggle('rotate-y-180', Boolean(state.isFlipped));
+            const total = activeDeck.length;
+            document.getElementById('totalCardsCount').textContent = total;
+            document.getElementById('currentCardIndex').textContent = total > 0 ? state.cardIndex + 1 : 0;
+            updateResumeIndicator();
+
+            if (total === 0) {
+                document.getElementById('frontTitle').textContent = 'Niciun card găsit';
+                document.getElementById('frontSubtitle').textContent = 'Schimbă filtrele.';
+                document.getElementById('backContent').innerHTML = '';
+                document.getElementById('frontVerifyBadge').classList.add('hidden');
+                document.getElementById('backVerifyBadge').classList.add('hidden');
+                return;
+            }
+
+            const card = activeDeck[state.cardIndex];
+            const meta = getDayMeta(card.day);
+            const isMed = card.type === 'meds';
+            const rec = getCardRecord(card.id);
+
+            document.getElementById('frontDayBadge').textContent = meta.label;
+            document.getElementById('backDayBadge').textContent = meta.label;
+
+            const hasVerify = Boolean(card.verifyNote);
+            document.getElementById('frontVerifyBadge').classList.toggle('hidden', !hasVerify);
+            document.getElementById('backVerifyBadge').classList.toggle('hidden', !hasVerify);
+
+            const frontCat = document.getElementById('frontCatBadge');
+            frontCat.textContent = isMed ? 'Medicament' : 'Inventar';
+            frontCat.className = isMed
+                ? 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-tealmed-soft text-tealmed dark:bg-teal-950/70 dark:text-teal-300'
+                : 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-blue-50 text-bluemed dark:bg-blue-950/70 dark:text-blue-300';
+
+            document.getElementById('frontHintLabel').textContent = isMed ? `Medicament #${card.num} din 86` : 'Zonă / Compartiment Ambulanță';
+            document.getElementById('frontTitle').textContent = isMed ? `${card.num}. ${card.name}` : card.name;
+            document.getElementById('frontSubtitle').textContent = isMed
+                ? 'Care este concentrația și denumirea alternativă?'
+                : 'Ce conține această zonă din ambulanță?';
+
+            const backContent = document.getElementById('backContent');
+            if (isMed) {
+                backContent.innerHTML = `
+                    <div class="rounded-2xl bg-white/10 p-5">
+                        <div class="text-xs uppercase tracking-wider text-teal-300 font-semibold mb-1">Concentrație</div>
+                        <div class="text-xl font-bold text-white">${card.conc}</div>
+                    </div>
+                    <div class="rounded-2xl bg-white/10 p-5">
+                        <div class="text-xs uppercase tracking-wider text-sky-300 font-semibold mb-1">Denumire alternativă</div>
+                        <div class="text-lg font-medium text-slate-100">${card.alt}</div>
+                    </div>
+                    ${card.verifyNote ? `<div class="rounded-2xl bg-amber-400/20 border border-amber-300/40 p-4 text-sm text-amber-100">⚠ ${card.verifyNote}</div>` : ''}
+                `;
+            } else {
+                backContent.innerHTML = `
+                    <div class="rounded-2xl bg-white/10 p-5">
+                        <div class="text-xs uppercase tracking-wider text-teal-300 font-semibold mb-2">Conținut — ${card.name}</div>
+                        <p class="text-base leading-relaxed text-slate-100">${card.details}</p>
+                    </div>
+                `;
+            }
+
+            const pill = document.getElementById('statusPill');
+            if (rec.status === 'known') {
+                pill.textContent = 'Știut ✓';
+                pill.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-tealmed-soft text-tealmed dark:bg-teal-950/70 dark:text-teal-300';
+            } else if (rec.status === 'review') {
+                pill.textContent = 'De repetat';
+                pill.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-900 dark:bg-amber-950/70 dark:text-amber-200';
+            } else {
+                pill.textContent = 'Neînceput';
+                pill.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300';
+            }
+
+            document.getElementById('repsPill').textContent = `${rec.reps || 0} ${rec.reps === 1 ? 'repetare' : 'repetări'}`;
+        }
+
+        function flipCard() {
+            if (activeDeck.length === 0) return;
+            state.isFlipped = !state.isFlipped;
+            document.getElementById('cardInner').classList.toggle('rotate-y-180', state.isFlipped);
+            scheduleAutosave(true);
+        }
+
+        function nextCard() {
+            if (activeDeck.length === 0) return;
+            state.cardIndex = (state.cardIndex + 1) % activeDeck.length;
+            state.isFlipped = false;
+            updateCardView();
+            scheduleAutosave(true);
+        }
+
+        function prevCard() {
+            if (activeDeck.length === 0) return;
+            state.cardIndex = (state.cardIndex - 1 + activeDeck.length) % activeDeck.length;
+            state.isFlipped = false;
+            updateCardView();
+            scheduleAutosave(true);
+        }
+
+        function markCard(status) {
+            if (activeDeck.length === 0) return;
+            const card = activeDeck[state.cardIndex];
+            const prev = getCardRecord(card.id);
+            state.cards[card.id] = { status, reps: (prev.reps || 0) + 1 };
+            if (activeDeck.length > 1) state.cardIndex = (state.cardIndex + 1) % activeDeck.length;
+            state.isFlipped = false;
+            updateCardView();
+            renderListView();
+            updateProgressStats();
+            scheduleAutosave(true);
+        }
+
+        function updateProgressStats() {
+            const total = activeDeck.length;
+            let known = 0, review = 0;
+            activeDeck.forEach(c => {
+                const st = getCardRecord(c.id).status;
+                if (st === 'known') known++;
+                else if (st === 'review') review++;
+            });
+            const pct = total > 0 ? Math.round((known / total) * 100) : 0;
+            document.getElementById('progressText').textContent = `${known} / ${total} (${pct}%)`;
+            document.getElementById('progressBar').style.width = `${pct}%`;
+            document.getElementById('progressMeter').setAttribute('aria-valuenow', String(pct));
+            document.getElementById('reviewCountBadge').textContent = `${review} de repetat`;
+        }
+
+        // ============================================================
+        // 6. LIST & 14-DAY PLAN VIEWS
+        // ============================================================
+        function renderListView() {
+            const query = (state.searchQuery || '').trim().toLowerCase();
+            const tbody = document.getElementById('listTableBody');
+            const filtered = activeDeck.filter(card => {
+                if (!query) return true;
+                const hay = card.type === 'meds'
+                    ? `${card.num} ${card.name} ${card.conc} ${card.alt} ${card.verifyNote || ''}`
+                    : `${card.name} ${card.details}`;
+                return hay.toLowerCase().includes(query);
+            });
+
+            document.getElementById('listCountBadge').textContent = `${filtered.length} rezultate`;
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="py-10 text-center text-slate-500">Niciun rezultat.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(card => {
+                const isMed = card.type === 'meds';
+                const rec = getCardRecord(card.id);
+                const meta = getDayMeta(card.day);
+                const verifyTag = card.verifyNote
+                    ? `<span class="ml-2 px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-900 dark:bg-amber-950/70 dark:text-amber-200">⚠ Verifică</span>`
+                    : '';
+                const statusBadge = rec.status === 'known'
+                    ? '<span class="px-3 py-1 rounded-full text-xs font-semibold bg-tealmed-soft text-tealmed dark:bg-teal-950/70 dark:text-teal-300">Știut</span>'
+                    : rec.status === 'review'
+                    ? '<span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-900 dark:bg-amber-950/70 dark:text-amber-200">De repetat</span>'
+                    : '<span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400">Neînceput</span>';
+
+                const details = isMed
+                    ? `<div class="font-medium">${card.conc}</div><div class="text-sm text-slate-600 dark:text-slate-400">Alt.: ${card.alt}</div>`
+                    : `<div class="text-sm text-slate-700 dark:text-slate-300 max-w-lg">${card.details}</div>`;
+
+                return `
+                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 cursor-pointer" onclick="jumpToCard('${card.id}')">
+                        <td class="py-3.5 px-4 whitespace-nowrap text-sm font-semibold text-slate-600 dark:text-slate-400">${meta.short}</td>
+                        <td class="py-3.5 px-4 whitespace-nowrap text-xs font-semibold">${isMed ? 'Medicament' : 'Inventar'}</td>
+                        <td class="py-3.5 px-4 font-bold">${isMed ? `${card.num}. ${card.name}` : card.name}${verifyTag}</td>
+                        <td class="py-3.5 px-4">${details}</td>
+                        <td class="py-3.5 px-4 text-right whitespace-nowrap">${statusBadge} <span class="text-xs text-slate-500 ml-1">(${rec.reps || 0}x)</span></td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function renderPlanView() {
+            const grid = document.getElementById('planGrid');
+            grid.innerHTML = DAYS_META.map(d => {
+                const dayCards = ALL_CARDS.filter(c => c.day === d.day);
+                const medsCount = dayCards.filter(c => c.type === 'meds').length;
+                const invCount = dayCards.filter(c => c.type === 'inv').length;
+                const knownCount = dayCards.filter(c => getCardRecord(c.id).status === 'known').length;
+                const pct = dayCards.length ? Math.round((knownCount / dayCards.length) * 100) : 0;
+
+                return `
+                    <button onclick="openDayFromPlan(${d.day})"
+                        class="surface-card touch-target text-left p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 hover:bg-white dark:bg-slate-900 dark:hover:bg-slate-800/70 transition flex flex-col gap-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-bold text-base text-slate-900 dark:text-white">${d.label}</span>
+                            <span class="text-sm font-semibold text-tealmed dark:text-teal-300">${pct}%</span>
+                        </div>
+                        <div class="text-sm text-slate-600 dark:text-slate-400">
+                            ${medsCount} medicamente • ${invCount} zonă inventar
+                        </div>
+                        <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                            <div class="h-full bg-tealmed dark:bg-teal-400" style="width: ${pct}%"></div>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function openDayFromPlan(day) {
+            state.lastDay = day;
+            state.cardIndex = 0;
+            state.isFlipped = false;
+            state.viewMode = 'cards';
+            renderDayFilters();
+            applyViewMode();
+            rebuildDeck(false);
+            scheduleAutosave(true);
+        }
+
+        function jumpToCard(cardId) {
+            const idx = activeDeck.findIndex(c => c.id === cardId);
+            if (idx !== -1) {
+                state.cardIndex = idx;
+                state.viewMode = 'cards';
+                state.isFlipped = false;
+                applyViewMode();
+                updateCardView();
+                scheduleAutosave(true);
+            }
+        }
+
+        // ============================================================
+        // 7. SYNC CODE / BACKUP JSON / CSV / RESET
+        // ============================================================
+        function encodeSyncCode(obj) {
+            const bytes = new TextEncoder().encode(JSON.stringify(obj));
+            let bin = '';
+            for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+            return btoa(bin);
+        }
+
+        function decodeSyncCode(code) {
+            const trimmed = String(code || '').trim();
+            if (!trimmed) return null;
+            if (trimmed.startsWith('{')) return JSON.parse(trimmed);
+            const bin = atob(trimmed);
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            return JSON.parse(new TextDecoder().decode(bytes));
+        }
+
+        function openSyncModal() {
+            const modal = document.getElementById('syncModal');
+            document.getElementById('syncCodeTextarea').value = encodeSyncCode(normalizeState(state));
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeSyncModal() {
+            const modal = document.getElementById('syncModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function copySyncCode() {
+            const ta = document.getElementById('syncCodeTextarea');
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast('Codul de sincronizare a fost copiat.');
+            } catch (e) {
+                showToast('Selectează manual codul și apasă Ctrl/Cmd+C.');
+            }
+        }
+
+        function applyImportedState(parsed) {
+            const norm = normalizeState(parsed);
+            if (!norm) {
+                showToast('Cod sau fișier JSON invalid.');
+                return false;
+            }
+            state = norm;
+            applyAccessibilitySettings();
+            renderDayFilters();
+            applyTypeButtons();
+            applyViewMode();
+            rebuildDeck(true);
+            scheduleAutosave(true);
+            showToast('Progresul a fost sincronizat și salvat.');
+            return true;
+        }
+
+        function applySyncCode() {
+            const raw = document.getElementById('syncCodeTextarea').value;
+            try {
+                const parsed = decodeSyncCode(raw);
+                if (applyImportedState(parsed)) closeSyncModal();
+            } catch (e) {
+                showToast('Codul lipit nu este valid.');
+            }
+        }
+
+        function exportProgressJson() {
+            const payload = { ...normalizeState(state), exportedAt: new Date().toISOString() };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'medicamente_2026_progress_v7.json';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Backup-ul JSON a fost descărcat.');
+        }
+
+        function importProgressJson(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const parsed = JSON.parse(String(reader.result || '{}'));
+                    if (applyImportedState(parsed)) closeSyncModal();
+                } catch (err) {
+                    showToast('Eroare la citirea fișierului JSON.');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        function exportAnkiCsv() {
+            const escapeCsv = (v) => `"${String(v || '').replace(/"/g, '""')}"`;
+            const rows = [['Front', 'Back', 'Tags']];
+            activeDeck.forEach(card => {
+                if (card.type === 'meds') {
+                    const back = `Conc: ${card.conc} | Alt: ${card.alt}${card.verifyNote ? ' | VERIFICA' : ''}`;
+                    rows.push([`${card.num}. ${card.name}`, back, `Ziua_${card.day} Medicament`]);
+                } else {
+                    rows.push([card.name, card.details, `Ziua_${card.day} Inventar`]);
+                }
+            });
+            const csv = rows.map(r => r.map(escapeCsv).join(',')).join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `flashcards_medicamente_2026_z${state.lastDay}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast(`Exportat ${activeDeck.length} carduri (.csv pentru Anki).`);
+        }
+
+        function openResetModal() {
+            const m = document.getElementById('resetModal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeResetModal() {
+            const m = document.getElementById('resetModal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function confirmResetProgress() {
+            state = defaultState();
+            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                state.theme = 'dark';
+            }
+            applyAccessibilitySettings();
+            renderDayFilters();
+            applyTypeButtons();
+            applyViewMode();
+            rebuildDeck(false);
+            scheduleAutosave(true);
+            closeResetModal();
+            showToast('Progresul a fost resetat.');
+        }
+
+        // ============================================================
+        // 8. KEYBOARD SHORTCUTS, EXIT HOOKS, HEARTBEAT & BOOTSTRAP
+        // ============================================================
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeResetModal();
+                closeSyncModal();
+            }
+            if (state.viewMode !== 'cards') return;
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
+            if (e.code === 'Space') { e.preventDefault(); flipCard(); }
+            else if (e.key === 'ArrowRight') { e.preventDefault(); nextCard(); }
+            else if (e.key === 'ArrowLeft') { e.preventDefault(); prevCard(); }
+            else if (e.key === '1') { e.preventDefault(); markCard('known'); }
+            else if (e.key === '2') { e.preventDefault(); markCard('review'); }
+        });
+
+        // Flush on every tab hide / close / blur / freeze event
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'hidden') flushOnExit();
+        });
+        window.addEventListener('pagehide', flushOnExit);
+        window.addEventListener('freeze', flushOnExit);
+        window.addEventListener('blur', () => {
+            if (isDirty) flushOnExit();
+        });
+        window.addEventListener('beforeunload', flushOnExit);
+
+        // Discrete safety heartbeat every 15s ONLY if dirty changes exist
+        setInterval(() => {
+            if (isDirty) writeAllLayersNow();
+        }, 15000);
+
+        async function bootstrap() {
+            const lsV7 = readLocalStorageState(LS_KEY_V7);
+            const lsV6 = readLocalStorageState(LS_KEY_V6);
+            storageStatus.lsOk = (lsV7 !== null || lsV6 !== null) || (() => {
+                try {
+                    localStorage.setItem('__smurd_v7_probe__', '1');
+                    localStorage.removeItem('__smurd_v7_probe__');
+                    return true;
+                } catch (e) {
+                    return false;
+                }
+            })();
+
+            const idbRaw = await readIDBState();
+            storageStatus.idbOk = idbRaw !== null || await (async () => {
+                try {
+                    const db = await openIDB();
+                    db.close();
+                    return true;
+                } catch (e) {
+                    return false;
+                }
+            })();
+
+            const winRaw = readWindowNameFallback();
+            const migrated = migrateLegacyStates();
+            const cookieMeta = readCookieFallback();
+
+            const chosen = pickNewestState([migrated, winRaw, lsV6, lsV7, idbRaw]);
+            const hadSaved = Boolean(chosen);
+
+            if (chosen) {
+                state = chosen;
+                if (cookieMeta && cookieMeta.updatedAt && (!state.updatedAt || Date.parse(cookieMeta.updatedAt) > Date.parse(state.updatedAt))) {
+                    state.lastDay = cookieMeta.lastDay;
+                    state.filterType = cookieMeta.filterType;
+                    state.viewMode = cookieMeta.viewMode;
+                    state.cardIndex = cookieMeta.cardIndex;
+                    state.theme = cookieMeta.theme;
+                }
+            } else {
+                state = defaultState();
+                if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    state.theme = 'dark';
+                }
+            }
+
+            applyAccessibilitySettings();
+            renderDayFilters();
+            applyTypeButtons();
+            applyViewMode();
+            rebuildDeck(true);
+
+            // Sync all available layers on startup
+            writeAllLayersNow();
+
+            if (hadSaved) {
+                showToast(document.getElementById('resumeIndicator').textContent);
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            bootstrap();
+        });
+    </script>
+</body>
+</html>
